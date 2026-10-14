@@ -3,98 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ellen AI Assistant</title>
+    <title>Ellen — AI Coding Assistant</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1><i class="fas fa-robot"></i> Ellen AI Assistant</h1>
-            <div class="header-actions">
-                <button class="header-btn" id="clearChat" title="New Chat">
-                    <i class="fas fa-plus"></i>
-                </button>
-                <button class="header-btn" id="exportChat" title="Export Chat">
-                    <i class="fas fa-download"></i>
-                </button>
-                <button class="header-btn" id="settingsBtn" title="Settings">
-                    <i class="fas fa-cog"></i>
+    <div class="app">
+
+        <!-- ==================== SIDEBAR ==================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-mark"><i class="fas fa-robot"></i></div>
+                    <div class="brand-text">
+                        <h1>Ellen</h1>
+                        <span>AI Assistant</span>
+                    </div>
+                </div>
+                <button class="icon-btn ghost" id="sidebarClose" title="Close sidebar">
+                    <i class="fas fa-xmark"></i>
                 </button>
             </div>
-        </header>
 
-        <div class="quick-actions">
-            <button class="quick-action" data-action="explain-code">
-                <i class="fas fa-lightbulb"></i> Explain Code
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i>
+                <span>New Chat</span>
             </button>
-            <button class="quick-action" data-action="review-code">
-                <i class="fas fa-search"></i> Review Code
-            </button>
-            <button class="quick-action" data-action="generate-tests">
-                <i class="fas fa-vial"></i> Generate Tests
-            </button>
-            <button class="quick-action" data-action="debug-code">
-                <i class="fas fa-bug"></i> Debug code
-            </button>
-        </div>
 
-        <div class="chat-container" id="chatContainer">
-            <div class="welcome-message">
-                <div class="welcome-content">
-                    <i class="fas fa-robot"></i>
-                    <h2>Welcome, I am Ellen. An AI Assistant!</h2>
-                    <p>I'm here to help you with coding, debugging, and development tasks.</p>
-                    <div class="welcome-features">
-                        <div class="feature">
-                            <i class="fas fa-code"></i>
-                            <span>Code Analysis</span>
+            <div class="sidebar-section">
+                <div class="section-label">
+                    <i class="fas fa-clock-rotate-left"></i>
+                    <span>History</span>
+                    <button class="icon-btn tiny ghost" id="clearHistory" title="Clear all history">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">No conversations yet</div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-footer-btn" id="settingsBtnSidebar">
+                    <i class="fas fa-gear"></i>
+                    <span>Settings</span>
+                </button>
+                <div class="model-badge" id="modelBadge">
+                    <i class="fas fa-microchip"></i>
+                    <span id="modelBadgeText">llama3.2</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- ==================== MAIN ==================== -->
+        <main class="main">
+
+            <!-- Header -->
+            <header class="header">
+                <button class="icon-btn ghost" id="sidebarToggle" title="Open sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="header-title">
+                    <h2 id="chatTitle">New conversation</h2>
+                    <span class="status-dot" id="statusDot" title="Ollama status">
+                        <span class="dot"></span>
+                        <span class="status-text">Ready</span>
+                    </span>
+                </div>
+
+                <div class="header-actions">
+                    <button class="icon-btn ghost" id="clearChat" title="Clear current chat">
+                        <i class="fas fa-broom"></i>
+                    </button>
+                    <button class="icon-btn ghost" id="exportChat" title="Export chat">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="icon-btn ghost" id="settingsBtn" title="Settings">
+                        <i class="fas fa-gear"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Quick actions -->
+            <div class="quick-actions">
+                <button class="quick-action" data-action="explain-code">
+                    <i class="fas fa-lightbulb"></i> Explain Code
+                </button>
+                <button class="quick-action" data-action="review-code">
+                    <i class="fas fa-magnifying-glass"></i> Review Code
+                </button>
+                <button class="quick-action" data-action="generate-tests">
+                    <i class="fas fa-vial"></i> Generate Tests
+                </button>
+                <button class="quick-action" data-action="debug-code">
+                    <i class="fas fa-bug"></i> Debug Code
+                </button>
+            </div>
+
+            <!-- Chat -->
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <div class="welcome-content">
+                        <div class="welcome-icon">
+                            <i class="fas fa-robot"></i>
                         </div>
-                        <div class="feature">
-                            <i class="fas fa-bug"></i>
-                            <span>Debugging Help</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fas fa-lightbulb"></i>
-                            <span>Smart Suggestions</span>
+                        <h2>Hi, I'm Ellen</h2>
+                        <p>Your AI coding assistant. Ask me anything about code, debugging, or development.</p>
+                        <div class="welcome-features">
+                            <div class="feature">
+                                <i class="fas fa-code"></i>
+                                <span>Code Analysis</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bug"></i>
+                                <span>Debugging</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Suggestions</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-microphone"></i>
+                                <span>Voice Input</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="input-container">
-            <div class="input-wrapper">
-                <textarea id="userInput" placeholder="Ask me anything about coding..." rows="1"></textarea>
-                <button id="sendButton" title="Send (Ctrl+Enter)">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
+            <!-- Input -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <button id="voiceModeBtn" class="icon-btn voice-mode-btn" title="Voice conversation (waveform)">
+                        <i class="fas fa-wave-square"></i>
+                    </button>
+                    <textarea id="userInput" placeholder="Ask me anything about coding…" rows="1"></textarea>
+                    <button id="micButton" class="icon-btn mic-btn" title="Voice input (one-off)">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="sendButton" class="icon-btn send-btn" title="Send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-hint">
+                    <kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for new line
+                </div>
             </div>
-        </div>
+
+        </main>
     </div>
 
-    <div class="floating-action-button" id="fabButton">
+    <!-- FAB (kept for compatibility, hidden by default) -->
+    <div class="floating-action-button" id="fabButton" style="display:none;">
         <i class="fas fa-plus"></i>
         <div class="fab-menu">
-            <div class="fab-item" data-action="upload-file">
-                <i class="fas fa-upload"></i>
-                Upload File
-            </div>
-            <div class="fab-item" data-action="new-chat">
-                <i class="fas fa-comment"></i>
-                New Chat
-            </div>
-            <div class="fab-item" data-action="settings">
-                <i class="fas fa-cog"></i>
-                Settings
-            </div>
+            <div class="fab-item" data-action="upload-file"><i class="fas fa-upload"></i> Upload File</div>
+            <div class="fab-item" data-action="new-chat"><i class="fas fa-comment"></i> New Chat</div>
+            <div class="fab-item" data-action="settings"><i class="fas fa-cog"></i> Settings</div>
         </div>
     </div>
 
-    <script src="apps.js"></script>
+       <script src="apps.js"></script>
     <script>
-        // Initialize the Ellen AI instance
-        const ellen = new EllenAI();
+        window.ellen = new EllenAI();
     </script>
+    <script src="history.js"></script>
+    <script src="voice.js"></script>
 </body>
 </html>
